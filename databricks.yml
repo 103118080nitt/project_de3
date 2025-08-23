@@ -1,0 +1,28 @@
+bundle:
+  name: DABdemo
+
+include:
+  - src/*.yml
+  - src/env/*.yml
+  - resources/jobs/*.yml
+  - resources/pipelines/*.yml
+  - resources/schemas/*.yml
+
+
+permissions:
+  - group_name: de_group
+    level: CAN_MANAGE
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-838128715620575.15.azuredatabricks.net/
+
+  qa:
+    default: false
+    workspace:
+      host: https://adb-838128715620575.15.azuredatabricks.net/    
+
+

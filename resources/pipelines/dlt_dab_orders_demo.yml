@@ -1,0 +1,13 @@
+resources:
+  pipelines:
+    pipeline_dlt_orders_pipeline:
+      name: dlt_orders_pipeline
+      libraries:
+        - notebook:
+            path:  ../notebook/dlt_dab_demo_orders.sql
+      schema: ${resources.schemas.bronze_schema.name}
+      development: true
+      photon: true
+      catalog: ${resources.schemas.bronze_schema.catalog_name}
+      serverless: true
+      budget_policy_id: 28680572-794e-478a-8044-1c628c7d84ee
